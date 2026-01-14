@@ -1,31 +1,20 @@
-const CACHE_NAME = 'glix-cert-v1';
+const CACHE_NAME = 'glix-cert-v2'; // Mude o v1 para v2
 const urlsToCache = [
     './',
     './index.html',
-    './css/style.css',
-    './js/app.js',
-    './assets/icon-192.png'
+    './manifest.json'
 ];
 
 self.addEventListener('install', event => {
+    self.skipWaiting(); // Força o novo service worker a se tornar ativo
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => {
-                console.log('Opened cache');
-                return cache.addAll(urlsToCache);
-            })
+        caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
     );
 });
 
 self.addEventListener('fetch', event => {
     event.respondWith(
-        caches.match(event.request)
-            .then(response => {
-                // Cache hit - return response
-                if (response) {
-                    return response;
-                }
-                return fetch(event.request);
-            })
+        fetch(event.request).catch(() => caches.match(event.request))
     );
 });
+
