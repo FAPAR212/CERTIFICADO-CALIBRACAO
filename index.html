@@ -1,169 +1,201 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certificado de Calibração - GLIX</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; color: #333; }
+        .container { width: 210mm; margin: auto; border: 1px solid #ccc; padding: 20px; }
+        .header-logo { width: 100%; border-bottom: 8px solid #00457c; margin-bottom: 20px; }
+        .header-logo img { width: 250px; }
+        
+        h1 { text-align: center; font-size: 18px; margin: 10px 0; text-transform: uppercase; }
+        .cert-number { text-align: center; font-weight: bold; margin-bottom: 20px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        th, td { border: 1px solid #000; padding: 5px; font-size: 12px; }
+        .bg-gray { background-color: #f2f2f2; font-weight: bold; }
+        
+        .editable-red { color: red; font-weight: bold; border: 1px dashed #ccc; background: transparent; width: 95%; font-family: inherit; }
+        .vazao-input { color: blue; font-weight: bold; border: 2px solid blue; width: 80px; text-align: center; font-family: inherit; }
+        .calc-value { color: blue; font-weight: bold; }
+        .input-date { color: red; font-weight: bold; border: 1px dashed #ccc; font-family: inherit; }
 
-    <!-- PWA -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#00457c">
-    <link rel="icon" type="image/png" href="assets/icon-192.png">
+        .footer-info { font-size: 11px; margin-top: 15px; line-height: 1.4; }
+        .signatures { display: flex; justify-content: space-around; margin-top: 50px; text-align: center; }
+        .sig-box { border-top: 1px solid #000; width: 40%; padding-top: 5px; font-size: 12px; }
+        
+        .no-print { background: #00457c; color: white; padding: 12px 24px; border: none; cursor: pointer; margin-bottom: 20px; border-radius: 5px; font-weight: bold; }
+        .config-area { background: #f9f9f9; padding: 15px; border: 1px solid #ddd; margin-bottom: 20px; border-radius: 5px; }
 
-    <!-- iOS Support -->
-    <link rel="apple-touch-icon" href="assets/icon-192.png">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
+        @media print {
+            .no-print, .config-area { display: none; }
+            .container { border: none; padding: 0; }
+            .editable-red, .vazao-input, .calc-value, .input-date { 
+                color: black !important; border: none !important; outline: none !important; background: none !important; appearance: none; -webkit-appearance: none;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-    <div class="config-area no-print">
-        <label><strong>TIPO DE DILUIDOR:</strong></label>
-        <select id="select-tipo" class="config-btn" style="background: white; color: #333; border: 1px solid #ccc;">
-            <option value="MANUAL">MANUAL</option>
-            <option value="ELETRÔNICO">ELETRÔNICO</option>
-        </select>
-        <button class="config-btn" onclick="window.print()">IMPRIMIR / GERAR PDF</button>
+<div class="config-area no-print">
+    <label><strong>TIPO DE DILUIDOR:</strong></label>
+    <select id="select-tipo" onchange="atualizarTipo()" style="padding: 5px; font-size: 14px;">
+        <option value="MANUAL">MANUAL</option>
+        <option value="ELETRÔNICO">ELETRÔNICO</option>
+    </select>
+    <button class="no-print" onclick="window.print()" style="margin-left: 20px;">GERAR PDF / IMPRIMIR</button>
+</div>
+
+<div class="container">
+    <div class="header-logo">
+        <img src="https://glixquimica.com.br/assets/frontend/images/logo.svg" alt="GLIX">
     </div>
 
-    <div class="container">
-        <div class="header-logo">
-            <img src="https://glixquimica.com.br/assets/frontend/images/logo.svg" alt="GLIX">
-        </div>
+    <h1>CERTIFICADO DE CALIBRAÇÃO DILUIDOR <span id="titulo-tipo">MANUAL</span></h1>
+    <div class="cert-number">Nº <input type="text" class="editable-red" value="102025/10DM" style="text-align: center; width: 150px;"></div>
 
-        <h1>CERTIFICADO DE CALIBRAÇÃO DILUIDOR <span id="titulo-tipo">MANUAL</span></h1>
-        <div class="cert-number">Nº <input type="text" class="editable-red" value="102025/10DM"
-                style="text-align: center; width: 150px;"></div>
+    <table>
+        <tr><td colspan="2" class="bg-gray">Cliente:</td></tr>
+        <tr><td width="20%">Nome:</td><td><input type="text" class="editable-red" value="HOSPITAL DE ACIDENTADOS CLÍNICA SANTA ISABEL"></td></tr>
+        <tr><td>Endereço:</td><td><input type="text" class="editable-red" value="AVENIDA PARANAÍBA 652 – SETOR CENTRAL, GOIÂNIA - GO"></td></tr>
+        <tr><td colspan="2" class="bg-gray">Realização do Procedimento:</td></tr>
+        <tr><td>Local:</td><td><input type="text" class="editable-red" value="HOSPITAL DE ACIDENTADOS CLÍNICA SANTA ISABEL"></td></tr>
+        <tr><td>Endereço:</td><td><input type="text" class="editable-red" value="AVENIDA PARANAÍBA 652 – SETOR CENTRAL, GOIÂNIA – GO"></td></tr>
+    </table>
 
-        <table>
-            <tr>
-                <td colspan="2" class="bg-gray">Cliente:</td>
-            </tr>
-            <tr>
-                <td width="20%">Nome:</td>
-                <td><input type="text" class="editable-red" value="HOSPITAL DE ACIDENTADOS CLÍNICA SANTA ISABEL"></td>
-            </tr>
-            <tr>
-                <td>Endereço:</td>
-                <td><input type="text" class="editable-red" title="Endereço Cliente"
-                        value="AVENIDA PARANAÍBA 652 – SETOR CENTRAL, GOIÂNIA - GO"></td>
-            </tr>
-            <tr>
-                <td colspan="2" class="bg-gray">Realização do Procedimento:</td>
-            </tr>
-            <tr>
-                <td>Local:</td>
-                <td><input type="text" class="editable-red" value="HOSPITAL DE ACIDENTADOS CLÍNICA SANTA ISABEL"></td>
-            </tr>
-            <tr>
-                <td>Endereço:</td>
-                <td><input type="text" class="editable-red" title="Endereço Local"
-                        value="AVENIDA PARANAÍBA 652 – SETOR CENTRAL, GOIÂNIA – GO"></td>
-            </tr>
-        </table>
+    <table>
+        <tr><td colspan="4" class="bg-gray">Equipamento</td></tr>
+        <tr>
+            <td width="20%">Descrição:</td><td><input type="text" class="editable-red" value="N100 CI Slim Plus"></td>
+            <td width="15%">Marca:</td><td><input type="text" class="editable-red" value="NTI"></td>
+        </tr>
+        <tr>
+            <td>Modelo:</td><td><input type="text" class="editable-red" value="N100 SLIM PLUS"></td>
+            <td>Patrimônio:</td><td><input type="text" class="editable-red" value="DM1010"></td>
+        </tr>
+        <tr>
+            <td>Nº Série:</td><td><input type="text" class="editable-red" value="1001"></td>
+            <td>TAG:</td><td><input type="text" class="editable-red" value="1001"></td>
+        </tr>
+        <tr>
+            <td>Tipo de Equipamento:</td><td colspan="3">DILUIDOR <span id="corpo-tipo" style="font-weight: bold;">MANUAL</span></td>
+        </tr>
+    </table>
 
-        <table>
-            <tr>
-                <td colspan="4" class="bg-gray">Equipamento</td>
-            </tr>
-            <tr>
-                <td width="20%">Descrição:</td>
-                <td><input type="text" class="editable-red" value="N100 CI Slim Plus"></td>
-                <td width="15%">Marca:</td>
-                <td><input type="text" class="editable-red" value="NTI"></td>
-            </tr>
-            <tr>
-                <td>Modelo:</td>
-                <td><input type="text" class="editable-red" value="N100 SLIM PLUS"></td>
-                <td>Patrimônio:</td>
-                <td><input type="text" class="editable-red" value="DM1010"></td>
-            </tr>
-            <tr>
-                <td>Nº Série:</td>
-                <td><input type="text" class="editable-red" value="1001"></td>
-                <td>TAG:</td>
-                <td><input type="text" class="editable-red" value="1001"></td>
-            </tr>
-            <tr>
-                <td>Tipo de Equipamento:</td>
-                <td colspan="3">DILUIDOR <span id="corpo-tipo" style="font-weight: bold;">MANUAL</span></td>
-            </tr>
-        </table>
-
-        <div style="font-size: 14px; margin-bottom: 25px; text-align: justify; line-height: 1.6; padding: 0 5px;">
-            <strong>Procedimento:</strong><br>
-            O procedimento usado para aferição e calibração deste equipamento segue orientações do manual de uso
-            fornecido pela fabricante onde, usa-se uma proveta de 500ml para produto puro e uma proveta de 1000ml para o
-            produto diluído, onde constatou-se que para
-            <span id="txt-concentrado" class="calc-value">150ml</span> de produto concentrado resultou em
-            <span id="txt-diluido" class="calc-value">850ml</span> de produto diluido, onde a diluição é de
-            <span id="txt-vazao" class="calc-value">1:5</span>, ou seja, a cada 1 (um) litro de produto puro resulta em
-            <span id="txt-extenso" class="calc-value">5 (cinco)</span> litros de produto diluído.
-        </div>
-
-        <table>
-            <tr class="bg-gray" style="text-align: center;">
-                <td>PRODUTO</td>
-                <td>PRESSÃO ÁGUA</td>
-                <td>VAZÃO (1:X)</td>
-                <td>UND.</td>
-                <td>PROVETA</td>
-                <td>UND.</td>
-            </tr>
-            <tr style="text-align: center;">
-                <td><input type="text" class="editable-red" value="G-FOOD 105" style="text-align: center;"></td>
-                <td><input type="text" class="editable-red" value="1kgf/cm²" style="text-align: center;"></td>
-                <td><input type="text" id="input-vazao" class="vazao-input" value="1:5" title="Vazão"></td>
-                <td>Lt</td>
-                <td><input type="text" class="editable-red" value="1000" style="text-align: center;"></td>
-                <td>ml</td>
-            </tr>
-        </table>
-
-        <table>
-            <tr>
-                <td colspan="5" class="bg-gray">Padrão Utilizado</td>
-            </tr>
-            <tr style="font-size: 10px; font-weight: bold; text-align: center;">
-                <td>Equipamento</td>
-                <td>Nº SÉRIE</td>
-                <td>Nº CERTIFICADO</td>
-                <td>EMISSÃO</td>
-                <td>VALIDADE</td>
-            </tr>
-            <tr style="text-align: center;">
-                <td><input type="text" class="editable-red" value="DL10 LR" style="text-align: center;"></td>
-                <td><input type="text" class="editable-red" value="1001" style="text-align: center;"></td>
-                <td><input type="text" class="editable-red" value="102025/10DM" style="text-align: center;"></td>
-                <td><input type="date" id="dt-padrao" class="input-date"></td>
-                <td><input type="date" id="val-padrao" class="input-date"></td>
-            </tr>
-        </table>
-
-        <div class="footer-info">
-            * Os resultados deste certificado referem-se exclusivamente ao equipamento descrito no item
-            “Equipamento”.<br>
-            * Ajustes no equipamento somente por pessoal autorizado da empresa GLIX QUIMICA.<br>
-            * Os resultados deste certificado referem-se a pelo menos 3 (três) leituras.
-        </div>
-
-        <div style="margin-top: 30px; font-size: 14px; font-weight: bold; display: flex; flex-wrap: wrap; gap: 10px;">
-            <div>DATA: <input type="date" id="dt-1" class="input-date"></div>
-            <div>EMISSÃO: <input type="date" id="dt-2" class="input-date"></div>
-            <div>VALIDADE: <input type="date" id="dt-val" class="input-date"></div>
-        </div>
-
-        <div class="signatures">
-            <div class="sig-box">Gustavo Almeida Galdino<br>Técnico</div>
-            <div class="sig-box">Leandro Lunna<br>Consultor Comercial</div>
-        </div>
+    <div style="font-size: 12px; margin-bottom: 15px; text-align: justify; line-height: 1.6;">
+        <strong>Procedimento:</strong><br>
+        O procedimento usado para aferição e calibração deste equipamento segue orientações do manual de uso fornecido pela fabricante onde, usa-se uma proveta de 500ml para produto puro e uma proveta de 1000ml para o produto diluído, onde constatou-se que para 
+        <span id="txt-concentrado" class="calc-value">150ml</span> de produto concentrado resultou em 
+        <span id="txt-diluido" class="calc-value">850ml</span> de produto diluido, onde a diluição é de 
+        <span id="txt-vazao" class="calc-value">1:5</span>, ou seja, a cada 1 (um) litro de produto puro resulta em 
+        <span id="txt-extenso" class="calc-value">5 (cinco)</span> litros de produto diluído.
     </div>
 
-    <script src="js/app.js"></script>
+    <table>
+        <tr class="bg-gray" style="text-align: center;">
+            <td>PRODUTO</td>
+            <td>PRESSÃO ÁGUA</td>
+            <td>VAZÃO (1:X)</td>
+            <td>UND.</td>
+            <td>PROVETA</td>
+            <td>UND.</td>
+        </tr>
+        <tr style="text-align: center;">
+            <td><input type="text" class="editable-red" value="G-FOOD 105" style="text-align: center;"></td>
+            <td><input type="text" class="editable-red" value="1kgf/cm²" style="text-align: center;"></td>
+            <td><input type="text" id="input-vazao" class="vazao-input" value="1:5" onkeyup="atualizarCalculos()"></td>
+            <td>Lt</td>
+            <td><input type="text" class="editable-red" value="1000" style="text-align: center;"></td>
+            <td>ml</td>
+        </tr>
+    </table>
+
+    <table>
+        <tr><td colspan="5" class="bg-gray">Padrão Utilizado</td></tr>
+        <tr style="font-size: 10px; font-weight: bold; text-align: center;">
+            <td>Equipamento</td><td>Nº SÉRIE</td><td>Nº CERTIFICADO</td><td>EMISSÃO</td><td>VALIDADE</td>
+        </tr>
+        <tr style="text-align: center;">
+            <td><input type="text" class="editable-red" value="DL10 LR" style="text-align: center;"></td>
+            <td><input type="text" class="editable-red" value="1001" style="text-align: center;"></td>
+            <td><input type="text" class="editable-red" value="102025/10DM" style="text-align: center;"></td>
+            <td><input type="date" id="dt-padrao" class="input-date"></td>
+            <td><input type="date" id="val-padrao" class="input-date"></td>
+        </tr>
+    </table>
+
+    <div class="footer-info">
+        * Os resultados deste certificado referem-se exclusivamente ao equipamento descrito no item “Equipamento”.<br>
+        * Ajustes no equipamento somente por pessoal autorizado da empresa GLIX QUIMICA.<br>
+        * Os resultados deste certificado referem-se a pelo menos 3 (três) leituras.
+    </div>
+
+    <div style="margin-top: 20px; font-size: 12px; font-weight: bold;">
+        DATA: <input type="date" id="dt-1" class="input-date"> 
+        EMISSÃO: <input type="date" id="dt-2" class="input-date"> 
+        VALIDADE: <input type="date" id="dt-val" class="input-date">
+    </div>
+
+    <div class="signatures">
+        <div class="sig-box">Gustavo Almeida Galdino<br>Técnico</div>
+        <div class="sig-box">Leandro Lunna<br>Consultor Comercial</div>
+    </div>
+</div>
+
+<script>
+    function atualizarTipo() {
+        const tipo = document.getElementById('select-tipo').value;
+        document.getElementById('titulo-tipo').innerText = tipo;
+        document.getElementById('corpo-tipo').innerText = tipo;
+    }
+
+    function numeroPorExtenso(n) {
+        const unidades = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
+        const dezena10 = ["dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+        const dezenas = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+        if (n < 10) return unidades[n];
+        if (n >= 10 && n < 20) return dezena10[n - 10];
+        if (n >= 20 && n <= 99) {
+            let u = n % 10;
+            let d = Math.floor(n / 10);
+            return dezenas[d] + (u > 0 ? " e " + unidades[u] : "");
+        }
+        return n;
+    }
+
+    function atualizarCalculos() {
+        const vazaoValue = document.getElementById('input-vazao').value;
+        const partes = vazaoValue.split(':');
+        if (partes.length === 2) {
+            const fator = parseInt(partes[1]);
+            if (!isNaN(fator) && fator > 0) {
+                const concentrado = Math.round(1000 / fator);
+                const diluido = 1000 - concentrado;
+                document.getElementById('txt-concentrado').innerText = concentrado + "ml";
+                document.getElementById('txt-diluido').innerText = diluido + "ml";
+                document.getElementById('txt-vazao').innerText = vazaoValue;
+                document.getElementById('txt-extenso').innerText = fator + " (" + numeroPorExtenso(fator) + ")";
+            }
+        }
+    }
+
+    function preencherDatas() {
+        const hoje = new Date().toISOString().split('T')[0];
+        const dataVal = new Date();
+        dataVal.setMonth(dataVal.getMonth() + 3);
+        const validade = dataVal.toISOString().split('T')[0];
+
+        document.getElementById('dt-padrao').value = hoje;
+        document.getElementById('val-padrao').value = validade;
+        document.getElementById('dt-1').value = hoje;
+        document.getElementById('dt-2').value = hoje;
+        document.getElementById('dt-val').value = validade;
+        atualizarCalculos();
+    }
+
+    window.onload = preencherDatas;
+</script>
 </body>
-
 </html>
