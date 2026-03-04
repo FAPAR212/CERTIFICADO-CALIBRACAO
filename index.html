@@ -8,31 +8,25 @@
         .container { width: 210mm; margin: auto; border: 1px solid #ccc; padding: 20px; }
         .header-logo { width: 100%; border-bottom: 8px solid #00457c; margin-bottom: 20px; }
         .header-logo img { width: 250px; }
-        
         h1 { text-align: center; font-size: 18px; margin: 10px 0; text-transform: uppercase; }
         .cert-number { text-align: center; font-weight: bold; margin-bottom: 20px; }
-        
         table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
         th, td { border: 1px solid #000; padding: 5px; font-size: 12px; }
         .bg-gray { background-color: #f2f2f2; font-weight: bold; }
-        
         .editable-red { color: red; font-weight: bold; border: 1px dashed #ccc; background: transparent; width: 95%; font-family: inherit; }
         .vazao-input { color: blue; font-weight: bold; border: 2px solid blue; width: 80px; text-align: center; font-family: inherit; }
         .calc-value { color: blue; font-weight: bold; }
         .input-date { color: red; font-weight: bold; border: 1px dashed #ccc; font-family: inherit; }
-
         .footer-info { font-size: 11px; margin-top: 15px; line-height: 1.4; }
         .signatures { display: flex; justify-content: space-around; margin-top: 50px; text-align: center; }
         .sig-box { border-top: 1px solid #000; width: 40%; padding-top: 5px; font-size: 12px; }
-        
         .no-print { background: #00457c; color: white; padding: 12px 24px; border: none; cursor: pointer; margin-bottom: 20px; border-radius: 5px; font-weight: bold; }
         .config-area { background: #f9f9f9; padding: 15px; border: 1px solid #ddd; margin-bottom: 20px; border-radius: 5px; }
-
         @media print {
             .no-print, .config-area { display: none; }
             .container { border: none; padding: 0; }
             .editable-red, .vazao-input, .calc-value, .input-date { 
-                color: black !important; border: none !important; outline: none !important; background: none !important; appearance: none; -webkit-appearance: none;
+                color: black !important; border: none !important; outline: none !important; background: none !important; appearance: none;
             }
         }
     </style>
@@ -45,7 +39,7 @@
         <option value="MANUAL">MANUAL</option>
         <option value="ELETRÔNICO">ELETRÔNICO</option>
     </select>
-    <button class="no-print" onclick="window.print()" style="margin-left: 20px;">GERAR PDF / IMPRIMIR</button>
+    <button onclick="window.print()" style="margin-left: 20px;">GERAR PDF / IMPRIMIR</button>
 </div>
 
 <div class="container">
@@ -54,39 +48,34 @@
     </div>
 
     <h1>CERTIFICADO DE CALIBRAÇÃO DILUIDOR <span id="titulo-tipo">MANUAL</span></h1>
-    <div class="cert-number">Nº <input type="text" class="editable-red" value="102025/10DM" style="text-align: center; width: 150px;"></div>
+    <div class="cert-number">Nº <input type="text" id="cert-num" class="editable-red" value="102025/10DM" style="text-align: center; width: 150px;"></div>
 
     <table>
         <tr><td colspan="2" class="bg-gray">Cliente:</td></tr>
         <tr><td width="20%">Nome:</td><td><input type="text" class="editable-red" value="HOSPITAL DE ACIDENTADOS CLÍNICA SANTA ISABEL"></td></tr>
         <tr><td>Endereço:</td><td><input type="text" class="editable-red" value="AVENIDA PARANAÍBA 652 – SETOR CENTRAL, GOIÂNIA - GO"></td></tr>
-        <tr><td colspan="2" class="bg-gray">Realização do Procedimento:</td></tr>
-        <tr><td>Local:</td><td><input type="text" class="editable-red" value="HOSPITAL DE ACIDENTADOS CLÍNICA SANTA ISABEL"></td></tr>
-        <tr><td>Endereço:</td><td><input type="text" class="editable-red" value="AVENIDA PARANAÍBA 652 – SETOR CENTRAL, GOIÂNIA – GO"></td></tr>
     </table>
 
     <table>
         <tr><td colspan="4" class="bg-gray">Equipamento</td></tr>
         <tr>
-            <td width="20%">Descrição:</td><td><input type="text" class="editable-red" value="N100 CI Slim Plus"></td>
-            <td width="15%">Marca:</td><td><input type="text" class="editable-red" value="NTI"></td>
+            <td width="20%">Descrição:</td><td><input type="text" id="eq-desc" class="editable-red" value="N100 CI Slim Plus"></td>
+            <td width="15%">Marca:</td><td><input type="text" id="eq-marca" class="editable-red" value="NTI"></td>
         </tr>
         <tr>
-            <td>Modelo:</td><td><input type="text" class="editable-red" value="N100 SLIM PLUS"></td>
-            <td>Patrimônio:</td><td><input type="text" class="editable-red" value="DM1010"></td>
+            <td>Modelo:</td><td><input type="text" id="eq-mod" class="editable-red" value="N100 SLIM PLUS"></td>
+            <td>Patrimônio:</td><td><input type="text" id="eq-pat" class="editable-red" value="DM1010"></td>
         </tr>
         <tr>
-            <td>Nº Série:</td><td><input type="text" class="editable-red" value="1001"></td>
-            <td>TAG:</td><td><input type="text" class="editable-red" value="1001"></td>
-        </tr>
-        <tr>
-            <td>Tipo de Equipamento:</td><td colspan="3">DILUIDOR <span id="corpo-tipo" style="font-weight: bold;">MANUAL</span></td>
+            <td>Nº Série:</td><td><input type="text" id="eq-serie" class="editable-red" value="1001"></td>
+            <td>TAG:</td><td><input type="text" id="eq-tag" class="editable-red" value="1001"></td>
         </tr>
     </table>
 
     <div style="font-size: 12px; margin-bottom: 15px; text-align: justify; line-height: 1.6;">
         <strong>Procedimento:</strong><br>
-        O procedimento usado para aferição e calibração deste equipamento segue orientações do manual de uso fornecido pela fabricante onde, usa-se uma proveta de 500ml para produto puro e uma proveta de 1000ml para o produto diluído, onde constatou-se que para 
+        O procedimento usado para aferição e calibração deste equipamento segue orientações do manual de uso fornecido pela fabricante onde, usa-se uma proveta de 
+        <span id="txt-proveta-puro">500ml</span> para produto puro e uma proveta de 1000ml para o produto diluído, onde constatou-se que para 
         <span id="txt-concentrado" class="calc-value">150ml</span> de produto concentrado resultou em 
         <span id="txt-diluido" class="calc-value">850ml</span> de produto diluido, onde a diluição é de 
         <span id="txt-vazao" class="calc-value">1:5</span>, ou seja, a cada 1 (um) litro de produto puro resulta em 
@@ -96,9 +85,9 @@
     <table>
         <tr class="bg-gray" style="text-align: center;">
             <td>PRODUTO</td>
-            <td>PRESSÃO ÁGUA</td>
+            <td id="label-pressao">PRESSÃO ÁGUA</td>
             <td>VAZÃO (1:X)</td>
-            <td>UND.</td>
+            <td id="label-und-vazao">UND.</td>
             <td>PROVETA</td>
             <td>UND.</td>
         </tr>
@@ -106,7 +95,7 @@
             <td><input type="text" class="editable-red" value="G-FOOD 105" style="text-align: center;"></td>
             <td><input type="text" class="editable-red" value="1kgf/cm²" style="text-align: center;"></td>
             <td><input type="text" id="input-vazao" class="vazao-input" value="1:5" onkeyup="atualizarCalculos()"></td>
-            <td>Lt</td>
+            <td><span id="val-und-vazao">Lt</span></td>
             <td><input type="text" class="editable-red" value="1000" style="text-align: center;"></td>
             <td>ml</td>
         </tr>
@@ -127,9 +116,9 @@
     </table>
 
     <div class="footer-info">
-        * Os resultados deste certificado referem-se exclusivamente ao equipamento descrito no item “Equipamento”.<br>
-        * Ajustes no equipamento somente por pessoal autorizado da empresa GLIX QUIMICA.<br>
-        * Os resultados deste certificado referem-se a pelo menos 3 (três) leituras.
+        * Os resultados deste certificado referem-se exclusivamente ao equipamento descrito no item “Equipamento”[cite: 8, 32].<br>
+        * Ajustes no equipamento somente por pessoal autorizado da empresa GLIX QUIMICA[cite: 9, 33].<br>
+        * Os resultados deste certificado referem-se a pelo menos 3 (três) leituras[cite: 10, 35].
     </div>
 
     <div style="margin-top: 20px; font-size: 12px; font-weight: bold;">
@@ -139,16 +128,37 @@
     </div>
 
     <div class="signatures">
-        <div class="sig-box">Gustavo Almeida Galdino<br>Técnico</div>
-        <div class="sig-box">Leandro Lunna<br>Consultor Comercial</div>
+        <div class="sig-box">Gustavo Almeida Galdino<br>Técnico [cite: 13, 40]</div>
+        <div class="sig-box">Leandro Lunna<br>Consultor Comercial [cite: 14, 43]</div>
     </div>
 </div>
 
 <script>
     function atualizarTipo() {
         const tipo = document.getElementById('select-tipo').value;
+        const isEletronico = tipo === "ELETRÔNICO";
+        
         document.getElementById('titulo-tipo').innerText = tipo;
-        document.getElementById('corpo-tipo').innerText = tipo;
+        
+        // Ajustes para o modelo Elétrico conforme referência [cite: 20, 21, 29]
+        if (isEletronico) {
+            document.getElementById('cert-num').value = "012025/02DE";
+            document.getElementById('eq-desc').value = "Diluidor Elétrico DL10 LR";
+            document.getElementById('eq-marca').value = "ALIFER";
+            document.getElementById('eq-mod').value = "DL10 LR";
+            document.getElementById('eq-pat').value = "DE1002";
+            document.getElementById('label-pressao').innerText = "VAZÃO ÁGUA";
+            document.getElementById('val-und-vazao').innerText = "Ml/min";
+            document.getElementById('txt-proveta-puro').innerText = "155ml";
+        } else {
+            document.getElementById('cert-num').value = "102025/10DM";
+            document.getElementById('eq-desc').value = "N100 CI Slim Plus";
+            document.getElementById('eq-marca').value = "NTI";
+            document.getElementById('label-pressao').innerText = "PRESSÃO ÁGUA";
+            document.getElementById('val-und-vazao').innerText = "Lt";
+            document.getElementById('txt-proveta-puro').innerText = "500ml";
+        }
+        atualizarCalculos();
     }
 
     function numeroPorExtenso(n) {
@@ -176,7 +186,7 @@
                 document.getElementById('txt-concentrado').innerText = concentrado + "ml";
                 document.getElementById('txt-diluido').innerText = diluido + "ml";
                 document.getElementById('txt-vazao').innerText = vazaoValue;
-                document.getElementById('txt-extenso').innerText = fator + " (" + numeroPorExtenso(fator) + ")";
+                document.getElementById('txt-extenso').innerText = (fator < 10 ? '0' : '') + fator + " (" + numeroPorExtenso(fator) + ")";
             }
         }
     }
